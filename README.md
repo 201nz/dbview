@@ -2,7 +2,13 @@
 
 A terminal UI for browsing MySQL / MariaDB servers and SQLite files: connect, pick a database, pick a table, page through its rows.
 
-## Build & run
+## Install
+
+```bash
+cargo install dbview
+```
+
+## Build & run from source
 
 ```bash
 cargo build --release
@@ -28,3 +34,8 @@ Options: `-H/--host`, `-P/--port`, `-u/--user`, `-p/--password` (or `MYSQL_PWD`)
 
 Rows are fetched a page at a time with `LIMIT/OFFSET`, so big tables open instantly; the row counts in the table list are
 `information_schema` estimates. The WHERE filter is passed to the server as-is.
+
+## License
+
+[0BSD](LICENSE) — do whatever you want with it, no attribution required, no
+warranty provided.

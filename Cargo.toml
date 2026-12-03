@@ -2,6 +2,12 @@
 name = "dbview"
 version = "0.1.0"
 edition = "2024"
+license = "0BSD"
+description = "Terminal UI for browsing MySQL/MariaDB servers and SQLite files: pick a database, pick a table, page through its rows"
+repository = "https://github.com/201nz/dbview"
+readme = "README.md"
+keywords = ["mysql", "mariadb", "sqlite", "tui", "database"]
+categories = ["command-line-utilities", "database"]
 
 [dependencies]
 anyhow = "1.0.104"
@@ -9,3 +15,8 @@ clap = { version = "4.6.9", features = ["derive", "env"] }
 mysql = { version = "28.0.4", default-features = false, features = ["minimal-rust"] }
 ratatui = "0.30.2"
 rusqlite = { version = "0.43.0", features = ["bundled"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
